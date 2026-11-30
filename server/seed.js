@@ -28,24 +28,27 @@ function randomSource(seed) {
 
 async function seed() {
   await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017', {
-    dbName: process.env.MONGODB_DB || 'projet3'
+    dbName: process.env.MONGODB_DB || 'MEARN'
   });
 
-  const demoUserUpdate = {
-    $set: { nom_complet: 'Utilisateur Démo', devise: 'TND', role: 'client', status: 'approved' },
-    $setOnInsert: { date_inscription: new Date() }
-  };
-  if (process.env.DEMO_PASSWORD) {
-    if (Buffer.byteLength(process.env.DEMO_PASSWORD, 'utf8') < 8 || Buffer.byteLength(process.env.DEMO_PASSWORD, 'utf8') > 72) {
-      throw new Error('DEMO_PASSWORD doit contenir entre 8 et 72 octets.');
+  let user = await User.findOne({ role: 'admin' });
+  if (!user) {
+    const demoUserUpdate = {
+      $set: { nom_complet: 'Utilisateur Démo', devise: 'TND', role: 'client', status: 'approved' },
+      $setOnInsert: { date_inscription: new Date() }
+    };
+    if (process.env.DEMO_PASSWORD) {
+      if (Buffer.byteLength(process.env.DEMO_PASSWORD, 'utf8') < 8 || Buffer.byteLength(process.env.DEMO_PASSWORD, 'utf8') > 72) {
+        throw new Error('DEMO_PASSWORD doit contenir entre 8 et 72 octets.');
+      }
+      demoUserUpdate.$set.password_hash = await bcrypt.hash(process.env.DEMO_PASSWORD, 12);
     }
-    demoUserUpdate.$set.password_hash = await bcrypt.hash(process.env.DEMO_PASSWORD, 12);
+    user = await User.findOneAndUpdate(
+      { email: 'demo@budgettracker.local' },
+      demoUserUpdate,
+      { new: true, upsert: true }
+    );
   }
-  const user = await User.findOneAndUpdate(
-    { email: 'demo@budgettracker.local' },
-    demoUserUpdate,
-    { new: true, upsert: true }
-  );
   const categories = await Promise.all(categoriesToSeed.map((category) => Category.findOneAndUpdate(
     { nom: category.nom },
     { $set: category },

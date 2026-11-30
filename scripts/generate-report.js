@@ -23,7 +23,7 @@ const pages = [
   {
     title: '2. Modelisation et choix MongoDB',
     paragraphs: [
-      'La base retenue s’appelle projet3. La collection principale s’appelle budget, conformement au parametrage du projet. Elle represente les transactions financieres et comprend titre, type, montant_total, date_transaction, mode_paiement, tags, user_id, categorie_id et details_articles.',
+      'La base retenue s’appelle MEARN. La collection principale s’appelle budget, conformement au parametrage du projet. Elle represente les transactions financieres et comprend titre, type, montant_total, date_transaction, mode_paiement, tags, user_id, categorie_id et details_articles.',
       'Relation 1-N imbriquee : details_articles est un tableau de sous-documents dans chaque transaction. Une ligne (nom, quantite, prix_unitaire) n’a pas d’existence independante ; elle est creee, lue et modifiee avec l’achat. L’imbrication permet une lecture coherente en une requete et conserve l’atomicite du document.',
       'Relations referencees : user_id pointe vers users et categorie_id vers categories. Plusieurs transactions utilisent le meme profil ou la meme categorie. Les references evitent de recopier leurs informations dans des milliers de documents et facilitent une modification centralisee. La consultation detaillee utilise populate et les statistiques utilisent $lookup.',
       'Les quatre collections sont budget (transactions), users, categories et budgets. Cette derniere contient user_id, categorie_id, mois, annee et montant_alloue ; un index compose unique evite les doublons d’allocation pour une meme periode. La date de transaction permet l’extraction de l’annee et du mois, les montants alimentent les calculs, et tags est un tableau de mots-cles.'
@@ -43,7 +43,7 @@ const pages = [
       'Les routes client et les aggregations sont scopees par le user_id authentifie. Un client ne peut pas lire ni modifier les transactions d’un autre. Un espace admin distinct permet d’approuver ou refuser les comptes, consulter les indicateurs globaux et gerer les transactions et categories. Les mots de passe ne sont jamais exposes.',
       'La route de detail recupere les informations de la categorie et de l’utilisateur avec Mongoose populate. La recherche combine l’index texte et les filtres de la liste, et renvoie la meme enveloppe paginee. Les entrees sont validees, les identifiants invalides sont signales et les erreurs HTTP retournent un message explicite.',
       'L’agregation by-category filtre les depenses avec $match, regroupe par categorie avec $group, calcule le nombre d’operations, la somme et la moyenne, puis joint categories avec $lookup. L’agregation monthly extrait annee et mois avec $year et $month ; $facet produit simultanement les totaux globaux et les series mensuelles.',
-      'Le seed cree un utilisateur de demonstration, sept categories, des budgets et 10 500 transactions plausibles avec tags, articles, moyens de paiement et dates aleatoires mais reproductibles. Chaque transaction dont les articles sont connus a un montant total calcule depuis les lignes.'
+      'Le seed utilise le compte administrateur existant, ou cree un utilisateur de demonstration si aucun administrateur n’existe, puis ajoute sept categories, des budgets et 10 500 transactions plausibles avec tags, articles, moyens de paiement et dates aleatoires mais reproductibles. Chaque transaction dont les articles sont connus a un montant total calcule depuis les lignes.'
     ],
     bullets: [
       'GET /api/transactions et GET /api/transactions/:id',

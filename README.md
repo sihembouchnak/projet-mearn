@@ -1,6 +1,6 @@
 # BudgetTracker MERN
 
-Application de gestion des depenses et revenus construite avec React, Express, Mongoose et MongoDB. Le projet est configure pour utiliser la base `projet3` et la collection principale `budget`, en conservant les routes `/api/transactions` du cahier des charges.
+Application de gestion des depenses et revenus construite avec React, Express, Mongoose et MongoDB. Le projet est configure pour utiliser la base `MEARN` et la collection principale `budget`, en conservant les routes `/api/transactions` du cahier des charges.
 
 ## Prerequis
 
@@ -17,6 +17,8 @@ npm install
 
 Copiez `.env.example` vers `.env` a la racine. Conservez les valeurs pour un MongoDB local, ou renseignez votre URI MongoDB et le nom de base. Generez une cle JWT aleatoire et durable pour ne pas invalider les sessions a chaque redemarrage :
 
+Pour utiliser MongoDB local, configurez `MONGODB_URI=mongodb://localhost:27017/` et `MONGODB_DB=MEARN`. Dans MongoDB Compass, connectez-vous avec la meme URI puis ouvrez la base `MEARN`.
+
 ```powershell
 Copy-Item .env.example .env
 node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
@@ -26,7 +28,7 @@ Copiez la valeur affichee dans `JWT_SECRET` dans `.env`. Exemple de configuratio
 
 ```env
 MONGODB_URI=mongodb+srv://<utilisateur>:<mot-de-passe>@<cluster>/<base>?retryWrites=true&w=majority
-MONGODB_DB=projet3
+MONGODB_DB=MEARN
 PORT=5000
 CLIENT_ORIGIN=http://localhost:5173
 JWT_SECRET=<cle-aleatoire-de-32-octets-minimum>
@@ -42,7 +44,7 @@ npm run dev
 ```
 
 Ouvrez `http://localhost:5173`. L'API est disponible sur `http://localhost:5000/api`.
-Le peuplement cree 10 500 transactions datees de 2025 et 2026, 7 categories, un utilisateur de demonstration et des budgets. Creez un compte depuis l'application, ou ajoutez `DEMO_PASSWORD=<mot-de-passe-personnel>` a `.env` avant `npm run seed` pour pouvoir vous connecter comme `demo@budgettracker.local` et explorer les donnees de demonstration. Le seed ne supprime que ses transactions marquees `seeded`; il peut donc etre relance sans effacer les transactions saisies.
+Le peuplement cree 10 500 transactions datees de 2025 et 2026, 7 categories et 7 budgets. Si un administrateur existe, les donnees de demonstration lui sont associees et son compte est conserve. Sinon, le seed cree ou met a jour `demo@budgettracker.local`; ajoutez `DEMO_PASSWORD=<mot-de-passe-personnel>` a `.env` avant `npm run seed` pour pouvoir vous connecter comme cet utilisateur de demonstration. Le seed ne supprime que ses transactions marquees `seeded`; il peut donc etre relance sans effacer les transactions saisies.
 
 Sans `JWT_SECRET`, le serveur local genere une cle temporaire a chaque lancement ; reconnectez-vous apres un redemarrage. En production, la cle d'au moins 32 octets est obligatoire. Les identifiants et mots de passe restent dans le fichier `.env` local, ignore par Git.
 

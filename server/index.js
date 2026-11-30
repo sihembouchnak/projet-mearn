@@ -80,7 +80,7 @@ app.listen(port, () => console.log(`API BudgetTracker disponible sur http://loca
 try {
   await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017', {
     serverSelectionTimeoutMS: 10000,
-    dbName: process.env.MONGODB_DB || 'projet3'
+    dbName: process.env.MONGODB_DB || 'MEARN'
   });
   await User.updateMany({ role: { $exists: false } }, { $set: { role: 'client' } });
   await User.updateMany({ status: { $exists: false } }, { $set: { status: 'approved' } });

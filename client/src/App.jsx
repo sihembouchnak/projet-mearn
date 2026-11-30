@@ -20,8 +20,8 @@ export default function App() {
         <Suspense fallback={<p className="loading-screen">Chargement…</p>}>
           <Routes>
             <Route path="/" element={<Navigate to={user ? '/transactions' : '/login'} replace />} />
-            <Route path="/login" element={<AuthPage mode="login" />} />
-            <Route path="/register" element={<AuthPage mode="register" />} />
+            <Route path="/login" element={<AuthPage key="login" mode="login" />} />
+            <Route path="/register" element={<AuthPage key="register" mode="register" />} />
             <Route element={<ProtectedRoute><Outlet /></ProtectedRoute>}>
               <Route path="/transactions" element={<TransactionsPage />} />
               <Route path="/transactions/new" element={<AddTransactionPage />} />

@@ -9,7 +9,7 @@ if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
 } else {
   try {
     await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017', {
-      dbName: process.env.MONGODB_DB || 'projet3'
+      dbName: process.env.MONGODB_DB || 'MEARN'
     });
     const user = await User.findOne({ email });
     if (!user) throw new Error('Compte introuvable. Creez d’abord ce compte depuis la page d’inscription.');

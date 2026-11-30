@@ -18,6 +18,11 @@ export default function AuthPage({ mode }) {
 
   if (user) return <Navigate to="/transactions" replace />;
 
+  function returnToLogin() {
+    setRegistrationSent(false);
+    navigate('/login', { replace: true });
+  }
+
   async function submit(event) {
     event.preventDefault();
     setError('');
@@ -58,7 +63,7 @@ export default function AuthPage({ mode }) {
             <span className="registration-success-icon" aria-hidden="true">✓</span>
             <h2>Demande envoyée</h2>
             <p>Votre compte sera accessible après validation par l’administrateur.</p>
-            <Link className="button button-primary auth-submit" to="/login">Retour à la connexion</Link>
+            <button className="button button-primary auth-submit" type="button" onClick={returnToLogin}>Retour à la connexion</button>
           </div>
         ) : <form className="auth-form" onSubmit={submit}>
           {isRegister && <label className="form-field">Nom complet
