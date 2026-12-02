@@ -4,7 +4,7 @@ import User from '../models/User.js';
 
 const email = String(process.argv[2] ?? '').trim().toLowerCase();
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-  console.error('Utilisation : npm run admin:promote --workspace server -- adresse@example.com');
+  console.error('Utilisation : npm run admin:promote --workspace backend -- adresse@example.com');
   process.exitCode = 1;
 } else {
   try {

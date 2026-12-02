@@ -101,7 +101,7 @@ Les nouveaux comptes clients restent en attente jusqu'a l'approbation d'un admin
 Pour donner les droits administrateur a un compte existant, utilisez une commande locale avec l'adresse du compte voulu :
 
 ```bash
-npm run admin:promote --workspace server -- admin@example.com
+npm run admin:promote --workspace backend -- admin@example.com
 ```
 
 Cette operation approuve le compte et invalide ses sessions actives ; reconnectez-vous ensuite. Le formulaire public ne peut jamais attribuer le role administrateur.
@@ -121,8 +121,8 @@ Cette operation approuve le compte et invalide ses sessions actives ; reconnecte
 ## Structure
 
 ```text
-server/       API Express, modeles Mongoose et script de seed
-client/       React, pages, composants et appels Axios
+backend/      API Express, modeles Mongoose et script de seed
+frontend/     React, pages, composants et appels Axios
 scripts/      Generation du rapport PDF
 README.md     Installation, modele et documentation des routes
 RAPPORT.pdf   Rapport de soutenance (genere par npm run report)
